@@ -418,7 +418,11 @@ function ChartAreaInteractive({ history }: { history: PortfolioHistoryPoint[] })
                   wrapperStyle={TOOLTIP_WRAPPER}
                   contentStyle={TOOLTIP_STYLE}
                   formatter={(value) => [formatCurrency(value as number), "总价值"]}
-                  labelFormatter={(label) => new Date(label).toLocaleString("zh-CN")}
+                  labelFormatter={(label) =>
+                    typeof label === "string" || typeof label === "number"
+                      ? new Date(label).toLocaleString("zh-CN")
+                      : ""
+                  }
                 />
                 <Area
                   type="monotone"
